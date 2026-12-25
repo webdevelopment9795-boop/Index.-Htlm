@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Medical Store — Public Compliance Demo Layout</title>
+  <meta name="description" content="Sample mobile-friendly pharmacy transparency web page demo based on reported UP FSDA guidelines. Placeholder data only." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --dark-teal: #1B4353;
+      --mid-teal: #2D6A74;
+      --soft-teal: #EAF2F4;
+      --emerald: #0F6A5B;
+      --emerald-soft: #E6F4F1;
+      --amber-bg: #FFF3CD;
+      --amber-border: #E6B84C;
+      --amber-text: #7A4F01;
+      --bg: #F3F6F8;
+      --card: #FFFFFF;
+      --text: #1F2933;
+      --muted: #52606D;
+      --border: #D5E0E5;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(27, 67, 83, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Demo Ribbon */
+    .demo-ribbon {
+      background: var(--amber-bg);
+      border-bottom: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 14px;
+    }
+    .demo-ribbon span { font-weight: 400; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-teal) 0%, var(--mid-teal) 100%);
+      color: #FFFFFF;
+      padding: 26px 16px 34px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .badge-sample {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 6px;
+      max-width: 600px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #F4F9FA;
+    }
+
+    /* Main Content Overlap */
+    main {
+      padding: 0 14px 36px;
+      margin-top: -20px;
+    }
+
+    /* Toggle Bar */
+    .toggle-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .toggle-label {
+      font-size: 0.9rem;
+      color: var(--dark-teal);
+      font-weight: 700;
+    }
+    .toggle-hint {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--soft-teal);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--dark-teal);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .segmented button.active {
+      background: var(--dark-teal);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(27, 67, 83, 0.2);
+    }
+
+    /* Grid for Store + Pharmacist */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 760px) {
+      .info-grid { grid-template-columns: 1.55fr 1fr; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .info-grid .card { margin-bottom: 0; }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--soft-teal);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dark-teal);
+    }
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #B7E0D7;
+    }
+    .status-chip.amber {
+      color: var(--amber-text);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    /* Key-Value rows */
+    .kv-list { display: grid; gap: 10px; }
+    .kv-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #E6EDF0;
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (min-width: 520px) {
+      .kv-row { grid-template-columns: 165px 1fr; gap: 10px; }
+    }
+    .kv-key { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kv-val { font-size: 0.9rem; color: var(--text); font-weight: 500; word-break: break-word; }
+
+    .licence-boxes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 520px) {
+      .licence-boxes { grid-template-columns: 1fr 1fr; }
+    }
+    .lic-box {
+      background: var(--soft-teal);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--mid-teal);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .lic-form { font-size: 0.72rem; font-weight: 700; color: var(--mid-teal); text-transform: uppercase; }
+    .lic-num { font-size: 0.88rem; font-weight: 700; color: var(--dark-teal); margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lic-exp { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-link-sample {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: #FFFFFF;
+      color: var(--mid-teal);
+      border: 1px solid var(--mid-teal);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-link-sample:hover { background: var(--soft-teal); }
+
+    /* Pharmacist Card */
+    .pharm-profile {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .avatar-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: var(--soft-teal);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pharm-name { font-size: 1rem; font-weight: 700; color: var(--dark-teal); }
+    .pharm-role { font-size: 0.8rem; color: var(--muted); }
+    .pharm-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #F8FAFB;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 10px;
+    }
+
+    /* Stock Section */
+    .hospital-banner {
+      display: none;
+      background: #E8F4F8;
+      border: 1px solid #B6D7E2;
+      color: var(--dark-teal);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    body.hospital-mode .hospital-banner { display: block; }
+
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: #FAFCFD;
+      color: var(--text);
+    }
+    .search-input:focus {
+      border-color: var(--mid-teal);
+      box-shadow: 0 0 0 3px rgba(45, 106, 116, 0.14);
+      background: #FFFFFF;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--dark-teal);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--mid-teal);
+      border-color: var(--mid-teal);
+      color: #FFFFFF;
+    }
+
+    .stock-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Desktop Table */
+    .table-wrap { display: none; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left;
+      background: var(--soft-teal);
+      color: var(--dark-teal);
+      font-weight: 700;
+      padding: 10px 10px;
+      border-bottom: 2px solid var(--mid-teal);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #E7EEF1;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #FAFDFE; }
+    .med-brand { font-weight: 700; color: var(--dark-teal); }
+    .med-salt { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .col-hosp { display: none; }
+    body.hospital-mode .col-hosp { display: table-cell; }
+    .markup-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--soft-teal);
+      color: var(--dark-teal);
+    }
+
+    .stock-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .in-stock { background: var(--emerald-soft); color: var(--emerald); }
+    .low-stock { background: var(--amber-bg); color: var(--amber-text); }
+
+    /* Mobile Cards */
+    .med-cards { display: grid; gap: 10px; }
+    .med-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #FCFDFE;
+    }
+    .med-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .med-meta-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .hosp-price-grid {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+    body.hospital-mode .hosp-price-grid { display: grid; }
+    .price-cell {
+      background: var(--soft-teal);
+      border-radius: 7px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .price-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .price-val { font-size: 0.86rem; color: var(--dark-teal); font-weight: 700; }
+
+    @media (min-width: 780px) {
+      .table-wrap { display: block; }
+      .med-cards { display: none; }
+    }
+
+    /* QR Poster Section */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 720px) {
+      .qr-grid { grid-template-columns: 1fr 310px; }
+    }
+    .url-label { font-size: 0.82rem; font-weight: 700; color: var(--dark-teal); display: block; margin-bottom: 6px; }
+    .url-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .url-row input {
+      flex: 1 1 220px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--dark-teal); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--mid-teal); }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--dark-teal); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--soft-teal); }
+    .qr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .qr-tips {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-left: 18px;
+    }
+    .qr-tips li { margin-bottom: 4px; }
+
+    /* Printable Poster Box */
+    .poster-box {
+      border: 2px solid var(--dark-teal);
+      border-radius: 14px;
+      padding: 18px 16px;
+      background: #FFFFFF;
+      text-align: center;
+    }
+    .poster-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .poster-store {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--dark-teal);
+    }
+    .poster-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    #qrcode-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-width: 196px;
+      min-height: 196px;
+      margin: 0 auto 10px;
+    }
+    #qrcode-box img, #qrcode-box canvas { display: block; margin: 0 auto; }
+    .poster-url {
+      font-size: 0.72rem;
+      color: var(--mid-teal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+      background: var(--soft-teal);
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+    .poster-foot {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 14px 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer .foot-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    footer strong { color: var(--dark-teal); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark-teal);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print only the QR Counter Poster */
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-poster, #print-poster * { visibility: visible !important; }
+      #print-poster {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 340px;
+        border: 3px solid #1B4353;
+        padding: 28px 22px;
+      }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-ribbon">
+    SAMPLE DEMO LAYOUT &mdash; <span>Placeholder data only. Not a real medical store, licence, or government portal.</span>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="badge-sample">Demo &bull; Transparency Webpage</div>
+          <h1>Aarogya Sample Medical Store</h1>
+          <p class="hero-sub">Public information &amp; verification page layout prepared for medical stores in Uttar Pradesh (based on reported UP FSDA guidelines).</p>
+          <div class="hero-meta">
+            <span class="meta-pill">Area: Sample Road, Kanpur, UP</span>
+            <span class="meta-pill">Hours: Mon&ndash;Sun, 8:00 AM &ndash; 10:30 PM (Sample)</span>
+            <span class="meta-pill">Stock Updated: 22 Dec 2026 (Demo)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Retail / Hospital View Toggle -->
+    <section class="toggle-card" aria-label="Pharmacy view switch">
+      <div>
+        <span class="toggle-label">Preview Mode</span>
+        <span class="toggle-hint">Switch between normal retail store view and hospital in-patient pharmacy view.</span>
+      </div>
+      <div class="segmented" role="tablist">
+        <button id="btn-retail" class="active" type="button" role="tab" aria-selected="true">Retail Store View</button>
+        <button id="btn-hospital" type="button" role="tab" aria-selected="false">Hospital Pharmacy View</button>
+      </div>
+    </section>
+
+    <!-- Store & Pharmacist Grid -->
+    <section class="info-grid">
+
+      <!-- Store & Drug Licence Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Store &amp; Drug Licence Details</h2>
+          <span class="status-chip amber">Sample Data</span>
+        </div>
+
+        <div class="kv-list">
+          <div class="kv-row">
+            <div class="kv-key">Firm / Pharmacy Name</div>
+            <div class="kv-val">Aarogya Sample Medical Store (as per Drug Licence)</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Licence Holder Name</div>
+            <div class="kv-val">Mr. Sample Proprietor</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Licensed Store Address</div>
+            <div class="kv-val">Shop No. 00, Demo Market Road, Sample Nagar, Kanpur, Uttar Pradesh &ndash; 2080XX</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Contact Number</div>
+            <div class="kv-val">+91 90000 00000 (Placeholder)</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Store Timings</div>
+            <div class="kv-val">Monday &ndash; Sunday: 8:00 AM &ndash; 10:30 PM</div>
+          </div>
+        </div>
+
+        <div class="licence-boxes">
+          <div class="lic-box">
+            <div class="lic-form">Form 20 (Retail Drug Licence)</div>
+            <div class="lic-num">UP/KNP/20/SAMPLE-0001</div>
+            <div class="lic-exp">Valid till: Replace with actual date</div>
+          </div>
+          <div class="lic-box">
+            <div class="lic-form">Form 21 (Schedule C &amp; C1 Licence)</div>
+            <div class="lic-num">UP/KNP/21/SAMPLE-0002</div>
+            <div class="lic-exp">Valid till: Replace with actual date</div>
+          </div>
+        </div>
+
+        <button class="btn-link-sample" id="btn-map" type="button">
+          &#128205; Open Store Location (Sample Map Link)
+        </button>
+      </div>
+
+      <!-- Pharmacist Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Registered Pharmacist</h2>
+          <span class="status-chip">Placeholder</span>
+        </div>
+
+        <div class="pharm-profile">
+          <div class="avatar-box" aria-label="Placeholder pharmacist avatar">
+            <svg viewBox="0 0 80 80" width="68" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="40" fill="#EAF2F4"/>
+              <circle cx="40" cy="30" r="14" fill="#2D6A74"/>
+              <path d="M16 68c2-14 13-22 24-22s22 8 24 22" fill="#1B4353"/>
+              <rect x="37" y="53" width="6" height="12" rx="1" fill="#FFFFFF"/>
+              <rect x="34" y="56" width="12" height="6" rx="1" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pharm-name">Mr. Sample Pharmacist</div>
+            <div class="pharm-role">Appointed Registered Pharmacist</div>
+          </div>
+        </div>
+
+        <div class="kv-list">
+          <div class="kv-row">
+            <div class="kv-key">Council Reg. Number</div>
+            <div class="kv-val">UPPC-SAMPLE-00000</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">Qualification</div>
+            <div class="kv-val">D. Pharm (Sample)</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-key">On-Duty Hours</div>
+            <div class="kv-val">Replace with actual duty schedule</div>
+          </div>
+        </div>
+
+        <p class="pharm-note">
+          Real pharmacist photo and State Pharmacy Council registration number should be added only after taking permission from the appointed pharmacist.
+        </p>
+      </div>
+    </section>
+
+    <!-- Medicine Stock List -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Weekly Medicine Stock List (Sample)</h2>
+          <span style="font-size:0.78rem;color:var(--muted);">Last Updated: <strong>22 December 2026</strong> &bull; Weekly update cadence (demo items)</span>
+        </div>
+        <span class="status-chip" id="view-badge">Retail View</span>
+      </div>
+
+      <div class="hospital-banner">
+        <strong>Hospital / In-Patient Pharmacy View:</strong> Reports mainly specify <strong>Manufacturer, Brand, Generic (Salt), PTR</strong> (buying price) and <strong>PTC</strong> (price charged to patient) for hospital pharmacies. PTR/PTC figures below are illustrative demo numbers only.
+      </div>
+
+      <div class="controls-row">
+        <input id="stock-search" class="search-input" type="search" placeholder="Search medicine by brand name, salt/generic name, or company..." />
+        <div class="pill-row" id="category-pills"></div>
+      </div>
+
+      <div class="stock-count" id="stock-count">Showing 12 sample items</div>
+
+      <!-- Desktop Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine (Brand &amp; Generic Salt)</th>
+              <th>Category</th>
+              <th>Pack</th>
+              <th class="col-hosp">Manufacturer</th>
+              <th class="col-hosp">PTR (Buy)</th>
+              <th class="col-hosp">PTC (Patient)</th>
+              <th class="col-hosp">MRP</th>
+              <th class="col-hosp">PTR&rarr;PTC</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody id="stock-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="med-cards" id="stock-cards"></div>
+    </section>
+
+    <!-- Counter QR Code Poster -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Billing Counter QR Code Poster</h2>
+        <span class="status-chip">Print Ready</span>
+      </div>
+
+      <div class="qr-grid">
+        <div>
+          <label class="url-label" for="qr-url-input">Website URL encoded in QR Code</label>
+          <div class="url-row">
+            <input id="qr-url-input" type="url" value="https://your-demo-name.tiiny.site" />
+            <button id="btn-gen-qr" class="btn btn-primary" type="button">Update QR</button>
+          </div>
+          <div class="qr-actions">
+            <button id="btn-copy-url" class="btn btn-outline" type="button">Copy URL</button>
+            <button id="btn-download-qr" class="btn btn-emerald" type="button">Download QR PNG</button>
+            <button id="btn-print-qr" class="btn btn-primary" type="button">Print Poster</button>
+          </div>
+          <ul class="qr-tips">
+            <li>Display this printed poster at a clear spot on the billing counter so customers can scan it on their phone.</li>
+            <li>When hosted live, the QR box automatically picks up your live webpage URL.</li>
+            <li>Press <strong>Print Poster</strong> to print only the bordered counter card on the right.</li>
+          </ul>
+        </div>
+
+        <div class="poster-box" id="print-poster">
+          <div class="poster-tag">Scan for Store Details &amp; Stock</div>
+          <div class="poster-store">Aarogya Sample Medical Store</div>
+          <div class="poster-sub">Licence &bull; Pharmacist &bull; Weekly Stock List</div>
+          <div id="qrcode-box">Loading QR...</div>
+          <div class="poster-url" id="poster-url-text">https://your-demo-name.tiiny.site</div>
+          <div class="poster-foot">For public information only &bull; Sample Demo</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-card">
+      <strong>Disclaimer:</strong> This is a <strong>sample demo layout</strong> for public information display only (no online medicine orders, cart, payment, or home delivery).
+      It is not an official government portal or government-approved certificate. Please confirm exact compliance format and latest UP FSDA circular requirements with your local <strong>Drug Inspector</strong> or <strong>Chemist Association</strong>.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MEDICINES = [
+      { brand: "Dolo-650", generic: "Paracetamol 650 mg", category: "Fever & Pain", pack: "15 Tabs", company: "Sample Pharma A", ptr: 18.5, ptc: 30.0, mrp: 33.8, status: "In Stock" },
+      { brand: "Pan-40", generic: "Pantoprazole 40 mg", category: "Acidity", pack: "15 Tabs", company: "Sample Pharma B", ptr: 62.0, ptc: 140.0, mrp: 155.0, status: "In Stock" },
+      { brand: "Augmentin 625 Duo", generic: "Amoxycillin + Clavulanic Acid", category: "Antibiotic", pack: "10 Tabs", company: "Sample Pharma C", ptr: 132.0, ptc: 192.0, mrp: 204.0, status: "In Stock" },
+      { brand: "Cetirizine 10", generic: "Cetirizine HCl 10 mg", category: "Allergy", pack: "10 Tabs", company: "Sample Pharma D", ptr: 6.5, ptc: 18.0, mrp: 21.0, status: "In Stock" },
+      { brand: "Metrogyl 400", generic: "Metronidazole 400 mg", category: "Stomach", pack: "15 Tabs", company: "Sample Pharma A", ptr: 15.0, ptc: 23.0, mrp: 26.5, status: "In Stock" },
+      { brand: "ORS Powder", generic: "Oral Rehydration Salts (WHO)", category: "Hydration", pack: "21.8 g Sachet", company: "Sample Pharma E", ptr: 12.0, ptc: 20.0, mrp: 22.0, status: "In Stock" },
+      { brand: "Telma 40", generic: "Telmisartan 40 mg", category: "BP & Heart", pack: "15 Tabs", company: "Sample Pharma B", ptr: 98.0, ptc: 198.0, mrp: 218.0, status: "In Stock" },
+      { brand: "Glycomet-GP 1", generic: "Glimepiride + Metformin", category: "Diabetes", pack: "15 Tabs", company: "Sample Pharma C", ptr: 74.0, ptc: 142.0, mrp: 156.0, status: "Low Stock" },
+      { brand: "Benadryl Cough Syrup", generic: "Diphenhydramine + Ammonium Cl", category: "Cold & Cough", pack: "100 ml Bottle", company: "Sample Pharma D", ptr: 78.0, ptc: 118.0, mrp: 128.0, status: "In Stock" },
+      { brand: "Azithral 500", generic: "Azithromycin 500 mg", category: "Antibiotic", pack: "5 Tabs", company: "Sample Pharma E", ptr: 68.0, ptc: 112.0, mrp: 125.0, status: "In Stock" },
+      { brand: "Shelcal 500", generic: "Calcium + Vitamin D3", category: "Supplements", pack: "15 Tabs", company: "Sample Pharma A", ptr: 72.0, ptc: 124.0, mrp: 138.0, status: "Low Stock" },
+      { brand: "Montair-LC", generic: "Montelukast + Levocetirizine", category: "Allergy", pack: "15 Tabs", company: "Sample Pharma B", ptr: 95.0, ptc: 215.0, mrp: 235.0, status: "In Stock" }
+    ];
+
+    let activeCategory = "All";
+    let hospitalMode = false;
+
+    const categories = ["All", ...new Set(MEDICINES.map(m => m.category))];
+    const pillsEl = document.getElementById("category-pills");
+    const tbodyEl = document.getElementById("stock-tbody");
+    const cardsEl = document.getElementById("stock-cards");
+    const countEl = document.getElementById("stock-count");
+    const searchEl = document.getElementById("stock-search");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function renderPills() {
+      pillsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (cat === activeCategory ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          activeCategory = cat;
+          renderPills();
+          renderStock();
+        });
+        pillsEl.appendChild(b);
+      });
+    }
+
+    function formatRs(val) {
+      return "₹" + val.toFixed(2);
+    }
+
+    function markupLabel(ptr, ptc) {
+      const mult = ptc / ptr;
+      return mult.toFixed(1) + "x";
+    }
+
+    function renderStock() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = MEDICINES.filter(m => {
+        const catOk = activeCategory === "All" || m.category === activeCategory;
+        const qOk = !q || m.brand.toLowerCase().includes(q) || m.generic.toLowerCase().includes(q) || m.company.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      countEl.textContent = "Showing " + filtered.length + " of " + MEDICINES.length + " sample medicines";
+
+      if (filtered.length === 0) {
+        tbodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#52606D;padding:20px;">No matching sample medicine found.</td></tr>';
+        cardsEl.innerHTML = '<div class="med-card" style="text-align:center;color:#52606D;">No matching sample medicine found.</div>';
+        return;
+      }
+
+      tbodyEl.innerHTML = filtered.map(m => {
+        const stCls = m.status === "In Stock" ? "in-stock" : "low-stock";
+        return `
+          <tr>
+            <td>
+              <div class="med-brand">${m.brand}</div>
+              <div class="med-salt">${m.generic}</div>
+            </td>
+            <td>${m.category}</td>
+            <td>${m.pack}</td>
+            <td class="col-hosp">${m.company}</td>
+            <td class="col-hosp">${formatRs(m.ptr)}</td>
+            <td class="col-hosp"><strong>${formatRs(m.ptc)}</strong></td>
+            <td class="col-hosp">${formatRs(m.mrp)}</td>
+            <td class="col-hosp"><span class="markup-pill">${markupLabel(m.ptr, m.ptc)}</span></td>
+            <td><span class="stock-badge ${stCls}">${m.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      cardsEl.innerHTML = filtered.map(m => {
+        const stCls = m.status === "In Stock" ? "in-stock" : "low-stock";
+        return `
+          <div class="med-card">
+            <div class="med-card-top">
+              <div>
+                <div class="med-brand">${m.brand}</div>
+                <div class="med-salt">${m.generic}</div>
+              </div>
+              <span class="stock-badge ${stCls}">${m.status}</span>
+            </div>
+            <div class="med-meta-line">${m.category} &bull; ${m.pack}${hospitalMode ? " &bull; " + m.company : ""}</div>
+            <div class="hosp-price-grid">
+              <div class="price-cell"><div class="price-lbl">PTR</div><div class="price-val">${formatRs(m.ptr)}</div></div>
+              <div class="price-cell"><div class="price-lbl">PTC</div><div class="price-val">${formatRs(m.ptc)}</div></div>
+              <div class="price-cell"><div class="price-lbl">MRP</div><div class="price-val">${formatRs(m.mrp)}</div></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // View Toggle
+    const btnRetail = document.getElementById("btn-retail");
+    const btnHospital = document.getElementById("btn-hospital");
+    const viewBadge = document.getElementById("view-badge");
+
+    function setMode(isHospital) {
+      hospitalMode = isHospital;
+      document.body.classList.toggle("hospital-mode", isHospital);
+      btnRetail.classList.toggle("active", !isHospital);
+      btnHospital.classList.toggle("active", isHospital);
+      btnRetail.setAttribute("aria-selected", String(!isHospital));
+      btnHospital.setAttribute("aria-selected", String(isHospital));
+      viewBadge.textContent = isHospital ? "Hospital View" : "Retail View";
+      renderStock();
+    }
+
+    btnRetail.addEventListener("click", () => setMode(false));
+    btnHospital.addEventListener("click", () => setMode(true));
+    searchEl.addEventListener("input", renderStock);
+
+    document.getElementById("btn-map").addEventListener("click", () => {
+      showToast("Sample demo link — replace with real Google Maps link before launch.");
+    });
+
+    // QR Code Generation
+    const qrInput = document.getElementById("qr-url-input");
+    const qrBox = document.getElementById("qrcode-box");
+    const posterUrlText = document.getElementById("poster-url-text");
+
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      qrInput.value = window.location.href;
+    }
+
+    function generateQR() {
+      const url = qrInput.value.trim() || "https://your-demo-name.tiiny.site";
+      posterUrlText.textContent = url;
+      qrBox.innerHTML = "";
+      if (typeof QRCode === "undefined") {
+        qrBox.innerHTML = '<div style="font-size:0.78rem;color:#52606D;padding:12px;">Internet required once to load the QR generator library.</div>';
+        return;
+      }
+      new QRCode(qrBox, {
+        text: url,
+        width: 176,
+        height: 176,
+        colorDark: "#1B4353",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    document.getElementById("btn-gen-qr").addEventListener("click", () => {
+      generateQR();
+      showToast("QR code updated.");
+    });
+
+    document.getElementById("btn-copy-url").addEventListener("click", async () => {
+      const url = qrInput.value.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("URL copied to clipboard.");
+      } catch (e) {
+        qrInput.select();
+        document.execCommand("copy");
+        showToast("URL copied.");
+      }
+    });
+
+    document.getElementById("btn-download-qr").addEventListener("click", () => {
+      const canvas = qrBox.querySelector("canvas");
+      const img = qrBox.querySelector("img");
+      let dataUrl = "";
+      if (canvas) {
+        dataUrl = canvas.toDataURL("image/png");
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+      if (!dataUrl) {
+        showToast("QR code is not ready yet.");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "medical-store-qr.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("QR PNG downloaded.");
+    });
+
+    document.getElementById("btn-print-qr").addEventListener("click", () => {
+      window.print();
+    });
+
+    renderPills();
+    renderStock();
+    window.addEventListener("load", generateQR);
+  </script>
+</body>
+</html>
